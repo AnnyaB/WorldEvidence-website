@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorldEvidence: From Physical Experience to Decisions with World Models</title>
+  <meta name="description" content="WorldEvidence studies when physical interaction improves world-model decisions, from acquisition and action–outcome correspondence to planning and execution.">
+  <meta name="keywords" content="World Models, Physical AI, Embodied AI, Robot Learning, Model-Based Planning, Action-Conditioned Prediction, Physical Interaction, Out-of-Distribution Generalization, Safe Robot Control, JEPA">
+  <meta property="og:title" content="WorldEvidence: From Physical Experience to Decisions with World Models">
+  <meta property="og:description" content="When does physical experience help a robot plan? An experimental study of physical evidence and decision quality in world models.">
+  <meta property="og:url" content="https://annyab.github.io/WorldEvidence-website/">
+  <meta property="og:image" content="https://annyab.github.io/WorldEvidence-website/static/images/framework.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="WorldEvidence: From Physical Experience to Decisions with World Models">
+  <meta name="citation_author" content="Basak, Riya">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_doi" content="10.21203/rs.3.rs-12242340/v1">
+  <link rel="canonical" href="https://annyab.github.io/WorldEvidence-website/">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <style>
+    .research-copy { font-size: 1.1em; }
+    .paper-figure { display: block; width: 100%; height: auto; margin: 1rem auto .7rem; }
+    .caption { font-size: 1.05em; }
+    .research-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #f5f5f5; }
+    .hero-body { padding-bottom: 2rem; }
+    .table-container { overflow-x: auto; }
+    .results-table { width: 100%; border-collapse: collapse; font-size: .95em; }
+    .results-table th, .results-table td { padding: 8px 12px; text-align: center; border-bottom: 1px solid #ddd; white-space: nowrap; }
+    .results-table th { background: #f5f5f5; font-weight: 600; }
+    .results-table th:first-child, .results-table td:first-child { text-align: left; }
+    .results-table .highlight { background: #eef3ff; font-weight: 600; }
+    .research-section { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+    .section-divider { margin: 0; border: 0; height: 1px; background: #e8e8e8; }
+    .publication-title { line-height: 1.15; }
+    @media (max-width: 768px) {
+      .publication-title.title.is-1 { font-size: 2rem; }
+      .research-copy { font-size: 1rem; }
+      .caption { font-size: .95em; }
+      .has-text-justified { text-align: left !important; }
+      .research-section { padding: 1.5rem 1rem; }
+      .hero-body { padding: 2rem 1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">WorldEvidence: From Physical Experience to Decisions with World Models</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Riya Basak</span>
+          </div>
+          <div class="is-size-6 publication-authors">Research Square preprint, 2026</div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block"><a href="https://doi.org/10.21203/rs.3.rs-12242340/v1" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Paper</span></a></span>
+              <span class="link-block"><a href="https://github.com/Open-WMEMAI-Lab/WorldEvidence" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span></a></span>
+              <span class="link-block"><a href="https://huggingface.co/datasets/AnnyaaB/WorldEvidence-release" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-database" aria-hidden="true"></i></span><span>Data</span></a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video class="research-video" poster="static/images/video-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="WorldEvidence experiments and evaluation framework">
+        <source src="static/videos/worldevidence.mp4" type="video/mp4">
+        <a href="static/videos/worldevidence.mp4">Download the demonstration video.</a>
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified research-copy">
+          <p id="abstract">When does physical experience help a robot plan? A world model can predict the consequences of an action, but the ability to make accurate predictions does not necessarily imply the ability to choose the right action. This paper introduces <strong>WorldEvidence</strong>, an experimental framework for studying what a robot learns from physical interaction and how this information affects its decisions. The experiments address physical observability, action–outcome correspondence, evidence acquisition, candidate ranking, and execution. Given a fixed interaction budget, the order in which identical force commands are applied affects native decision regret. In the presence of a tether, collecting evidence during settling after motion increases safe goal selection from 46.09% to 74.22%, whereas interleaving is more effective in the absence of the tether. Controlled interventions reduce finite-menu regret from 1.740 to 0.106 mm and increase PushT completion in the presence of an invisible obstacle from 8% to 44%. With the same prediction budget, evaluating the subsequent hold in advance increases completion of all eight goals from 0/32 to 23/32 under parameter shift. Under compound shift, an adaptive velocity guard increases completion from 4/40 to 14/40, with no observed violations. On the published Reacher-hard task with doubled damping, the hold objective reduces terminal error from 4.99 to 3.08 mm. These experiments show that the usefulness of physical evidence depends on the mechanism that governs the interaction. A more accurate prediction does not necessarily lead to an action whose execution satisfies the task constraints.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="section research-section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Overview</h2>
+    <div class="content has-text-justified research-copy">
+      <p>Predicting the consequences of an action, choosing an action, and executing the action are distinct problems. WorldEvidence examines which physical observations distinguish action outcomes, how those observations affect candidate ranking, and whether the selected actions meet the constraints of the task.</p>
+      <figure>
+        <img class="paper-figure" src="static/images/framework.png" alt="WorldEvidence framework: physical observations, action correspondence, replay fidelity, candidate ranking, and measured control outcomes." width="2052" height="789">
+        <figcaption class="caption"><strong>WorldEvidence evaluation framework.</strong> The candidate costs are schematic. In OGBench Cube, retained-route and direct state-feedback controllers first reach the 40-mm goal tolerance after 63 and 115 controls, respectively. Sustained completion is evaluated separately.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="container is-max-desktop"><hr class="section-divider"></div>
+
+<section class="section research-section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">The Timing of Physical Evidence</h2>
+    <div class="content has-text-justified research-copy">
+      <p>Does the order of interactions matter when the number of observations is fixed? Each acquisition schedule uses the same four active force commands and four zeros. With a tether, settling observations increase safe goal selection from 59/128 to 95/128. In the absence of the tether, interleaved acquisition performs better than settling.</p>
+      <figure>
+        <img class="paper-figure" src="static/images/evidence-acquisition.png" alt="Native menu regret and safe selected goals for source-only, pre-wait, interleaved and settling acquisition in tethered and untethered plants." loading="lazy">
+        <figcaption class="caption"><strong>Acquisition timing changes the decision value of physical observations.</strong> Each plant has 32 paired test contexts and four goal queries per context. All candidate outcomes are executed in the native simulator.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="container is-max-desktop"><hr class="section-divider"></div>
+
+<section class="section research-section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Corrective Interventions in PushT</h2>
+    <div class="content has-text-justified research-copy">
+      <p>Accurate pose-dependent control does not resolve every execution deficit. On 50 matched cases with an invisible obstacle, adding angular scoring, parking and recontact increases terminal completion from 4/50 to 22/50 under the same simulator command budget.</p>
+      <div class="table-container">
+        <table class="results-table" aria-label="PushT RGB contact-control factorial results from the manuscript">
+          <thead><tr><th>Method</th><th>Angular</th><th>Parking</th><th>Recontact</th><th>Nominal<br>terminal</th><th>Invisible bar<br>terminal</th><th>Invisible bar<br>sustained</th></tr></thead>
+          <tbody>
+            <tr><td>Position-only</td><td>✗</td><td>✗</td><td>✗</td><td>6/50</td><td>4/50</td><td>4/50</td></tr>
+            <tr><td>Angular scoring</td><td>✓</td><td>✗</td><td>✗</td><td>35/50</td><td>16/50</td><td>14/50</td></tr>
+            <tr><td>Angular parking</td><td>✗</td><td>✓</td><td>✗</td><td>10/50</td><td>6/50</td><td>5/50</td></tr>
+            <tr><td>Pose-aware</td><td>✓</td><td>✓</td><td>✗</td><td>36/50</td><td>16/50</td><td>14/50</td></tr>
+            <tr class="highlight"><td>Pose + recovery</td><td>✓</td><td>✓</td><td>✓</td><td>36/50</td><td>22/50</td><td>20/50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption"><strong>RGB contact-control factorial and observed-stall recovery.</strong> All arms use the same source initial and goal states, RGB information and action budget. Sustained success requires the terminal criterion in all final ten states. The comparison uses previously examined benchmark instances.</p>
+    </div>
+  </div>
+</section>
+<div class="container is-max-desktop"><hr class="section-divider"></div>
+
+<section class="section research-section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Planning Beyond the Action Endpoint</h2>
+    <div class="content has-text-justified research-copy">
+      <p>Evaluating the subsequent hold at the same prediction budget increases completion of all eight goals from 0/32 to 23/32 under parameter shift. In a separate compound-shift experiment, the adaptive velocity guard increases full-sequence completion from 4/40 (endpoint scoring) to 14/40; no violations are observed with the guard. Unguarded phase-specific scoring completes 12/40 sequences with seven violating episodes.</p>
+      <figure>
+        <img class="paper-figure" src="static/images/phase-scoring.png" alt="Phase-specific scoring under parameter and compound dynamics shifts, comparing stage completion, all eight stages, safe dwell and violations." loading="lazy">
+        <figcaption class="caption"><strong>Matched-budget phase-specific control under altered physics.</strong> A separate comparison of three scoring objectives in 40 test contexts per condition, using the same observations, model bank, updates, candidate set and prediction count. The adaptive guard is evaluated separately.</figcaption>
+      </figure>
+      <figure>
+        <img class="paper-figure" src="static/images/reacher-hold.png" alt="Terminal goal error and maximum hold error in Reacher-hard under nominal, doubled damping, and combined mass and damping shifts." loading="lazy">
+        <figcaption class="caption"><strong>Hold-scoring transfer to native Reacher-hard.</strong> In 32 paired contexts with doubled damping, joint hold scoring reduces terminal goal error from 4.99 to 3.08 mm. All rankers share a frozen nominal predictor and matched observations and prediction budgets.</figcaption>
+      </figure>
+      <p>These results concern controlled simulation, replay of recorded trajectories, and evaluation of released models. They distinguish the usefulness of physical evidence from predictive accuracy; they do not establish hardware performance or a guarantee of safety.</p>
+    </div>
+  </div>
+</section>
+</main>
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{basak2026worldevidence,
+  title = {WorldEvidence: From Physical Experience to Decisions with World Models},
+  author = {Basak, Riya},
+  year = {2026},
+  publisher = {Research Square},
+  doi = {10.21203/rs.3.rs-12242340/v1},
+  url = {https://doi.org/10.21203/rs.3.rs-12242340/v1}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>This page uses the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, adapted from <a href="https://nerfies.github.io">Nerfies</a>, as used by the <a href="https://ahn-ml.github.io/gram-website/">GRAM project page</a>. The website template is distributed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. WorldEvidence manuscript figures retain their original <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
