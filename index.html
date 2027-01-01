@@ -15,6 +15,7 @@
   <meta name="citation_author" content="Basak, Riya">
   <meta name="citation_publication_date" content="2026/12/29">
   <meta name="citation_doi" content="10.21203/rs.3.rs-12242340/v1">
+  <meta name="citation_pdf_url" content="https://annyab.github.io/WorldEvidence-website/WorldEvidence.pdf">
   <link rel="canonical" href="https://annyab.github.io/WorldEvidence-website/">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="static/css/bulma.min.css">
@@ -24,14 +25,12 @@
     .research-copy { font-size: 1.1em; }
     .paper-figure { display: block; width: 100%; height: auto; margin: 1rem auto .7rem; }
     .caption { font-size: 1.05em; }
+    .content figure { margin: 1rem 0 1.5rem; }
+    .content figure figcaption { font-style: normal; text-align: justify; }
+    .table-figure { overflow-x: auto; }
+    .table-figure img { width: 100%; min-width: 680px; height: auto; display: block; }
     .research-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #f5f5f5; }
     .hero-body { padding-bottom: 2rem; }
-    .table-container { overflow-x: auto; }
-    .results-table { width: 100%; border-collapse: collapse; font-size: .95em; }
-    .results-table th, .results-table td { padding: 8px 12px; text-align: center; border-bottom: 1px solid #ddd; white-space: nowrap; }
-    .results-table th { background: #f5f5f5; font-weight: 600; }
-    .results-table th:first-child, .results-table td:first-child { text-align: left; }
-    .results-table .highlight { background: #eef3ff; font-weight: 600; }
     .research-section { padding-top: 2.25rem; padding-bottom: 2.25rem; }
     .section-divider { margin: 0; border: 0; height: 1px; background: #e8e8e8; }
     .publication-title { line-height: 1.15; }
@@ -55,10 +54,10 @@
           <div class="is-size-5 publication-authors">
             <span class="author-block">Riya Basak</span>
           </div>
-          <div class="is-size-6 publication-authors">Research Square preprint, 2026</div>
+          <div class="is-size-6 publication-authors"><a href="https://doi.org/10.21203/rs.3.rs-12242340/v1">Research Square preprint, 2026</a></div>
           <div class="column has-text-centered">
             <div class="publication-links">
-              <span class="link-block"><a href="https://doi.org/10.21203/rs.3.rs-12242340/v1" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Paper</span></a></span>
+              <span class="link-block"><a href="WorldEvidence.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Paper</span></a></span>
               <span class="link-block"><a href="https://github.com/Open-WMEMAI-Lab/WorldEvidence" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span></a></span>
               <span class="link-block"><a href="https://huggingface.co/datasets/AnnyaaB/WorldEvidence-release" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-database" aria-hidden="true"></i></span><span>Data</span></a></span>
             </div>
@@ -98,9 +97,9 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">Overview</h2>
     <div class="content has-text-justified research-copy">
-      <p>Predicting the consequences of an action, choosing an action, and executing the action are distinct problems. WorldEvidence examines which physical observations distinguish action outcomes, how those observations affect candidate ranking, and whether the selected actions meet the constraints of the task.</p>
+      <p><strong>Physical predictions must support decisions.</strong> Predicting an outcome, ranking candidate actions, and executing the chosen action are distinct problems. WorldEvidence studies the information acquired through physical interaction, the correspondence between actions and their outcomes, and the quality of the resulting decisions.</p>
       <figure>
-        <img class="paper-figure" src="static/images/framework.png" alt="WorldEvidence framework: physical observations, action correspondence, replay fidelity, candidate ranking, and measured control outcomes." width="2052" height="789">
+        <img class="paper-figure" src="static/images/framework.svg" alt="WorldEvidence framework: physical observations, action correspondence, replay fidelity, candidate ranking, and measured control outcomes." width="684" height="263">
         <figcaption class="caption"><strong>WorldEvidence evaluation framework.</strong> The candidate costs are schematic. In OGBench Cube, retained-route and direct state-feedback controllers first reach the 40-mm goal tolerance after 63 and 115 controls, respectively. Sustained completion is evaluated separately.</figcaption>
       </figure>
     </div>
@@ -112,9 +111,9 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">The Timing of Physical Evidence</h2>
     <div class="content has-text-justified research-copy">
-      <p>Does the order of interactions matter when the number of observations is fixed? Each acquisition schedule uses the same four active force commands and four zeros. With a tether, settling observations increase safe goal selection from 59/128 to 95/128. In the absence of the tether, interleaved acquisition performs better than settling.</p>
+      <p><strong>Acquisition timing depends on the physical mechanism.</strong> Each schedule uses the same four active force commands and four zeros. With a tether, settling observations increase safe goal selection from 46.09% to 74.22% (59/128 to 95/128). Without a tether, interleaved acquisition gives lower menu regret (12.12 versus 27.79 mm-equivalent) and higher safe goal completion than settling.</p>
       <figure>
-        <img class="paper-figure" src="static/images/evidence-acquisition.png" alt="Native menu regret and safe selected goals for source-only, pre-wait, interleaved and settling acquisition in tethered and untethered plants." loading="lazy">
+        <img class="paper-figure" src="static/images/evidence-acquisition.svg" alt="Native menu regret and safe selected goals for source-only, pre-wait, interleaved and settling acquisition in tethered and untethered plants." loading="lazy">
         <figcaption class="caption"><strong>Acquisition timing changes the decision value of physical observations.</strong> Each plant has 32 paired test contexts and four goal queries per context. All candidate outcomes are executed in the native simulator.</figcaption>
       </figure>
     </div>
@@ -126,20 +125,11 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">Corrective Interventions in PushT</h2>
     <div class="content has-text-justified research-copy">
-      <p>Accurate pose-dependent control does not resolve every execution deficit. On 50 matched cases with an invisible obstacle, adding angular scoring, parking and recontact increases terminal completion from 4/50 to 22/50 under the same simulator command budget.</p>
-      <div class="table-container">
-        <table class="results-table" aria-label="PushT RGB contact-control factorial results from the manuscript">
-          <thead><tr><th>Method</th><th>Angular</th><th>Parking</th><th>Recontact</th><th>Nominal<br>terminal</th><th>Invisible bar<br>terminal</th><th>Invisible bar<br>sustained</th></tr></thead>
-          <tbody>
-            <tr><td>Position-only</td><td>✗</td><td>✗</td><td>✗</td><td>6/50</td><td>4/50</td><td>4/50</td></tr>
-            <tr><td>Angular scoring</td><td>✓</td><td>✗</td><td>✗</td><td>35/50</td><td>16/50</td><td>14/50</td></tr>
-            <tr><td>Angular parking</td><td>✗</td><td>✓</td><td>✗</td><td>10/50</td><td>6/50</td><td>5/50</td></tr>
-            <tr><td>Pose-aware</td><td>✓</td><td>✓</td><td>✗</td><td>36/50</td><td>16/50</td><td>14/50</td></tr>
-            <tr class="highlight"><td>Pose + recovery</td><td>✓</td><td>✓</td><td>✓</td><td>36/50</td><td>22/50</td><td>20/50</td></tr>
-          </tbody>
-        </table>
+      <p><strong>Recontact improves execution following an observed stall.</strong> On the 50 matched PushT invisible-bar cases, angular scoring, parking and recontact increase terminal completion from 4/50 to 22/50 at the same command budget. Relative to pose-aware control, recontact also reduces mean barrier interventions from 42.94 to 32.60 per episode.</p>
+      <div class="table-figure" role="region" aria-label="PushT contact-control factorial table; scroll horizontally on narrow screens" tabindex="0">
+        <img src="static/images/pusht-factorial.svg" alt="Table 13: five PushT control arms, control components, nominal and invisible-bar terminal success, sustained success and mean barrier interventions. Pose plus recovery: 36/50 nominal, 22/50 invisible-bar terminal, 20/50 sustained, 32.60 interventions." loading="lazy">
       </div>
-      <p class="caption"><strong>RGB contact-control factorial and observed-stall recovery.</strong> All arms use the same source initial and goal states, RGB information and action budget. Sustained success requires the terminal criterion in all final ten states. The comparison uses previously examined benchmark instances.</p>
+      <p class="caption"><strong>RGB contact-control factorial and observed-stall recovery in PushT.</strong> All arms share the same budget, source initial and goal states, and RGB information. Sustained success requires the terminal criterion in all final ten states. Barrier interventions count analytic rollback events. The comparison uses 50 previously examined benchmark instances.</p>
     </div>
   </div>
 </section>
@@ -149,16 +139,16 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">Planning Beyond the Action Endpoint</h2>
     <div class="content has-text-justified research-copy">
-      <p>Evaluating the subsequent hold at the same prediction budget increases completion of all eight goals from 0/32 to 23/32 under parameter shift. In a separate compound-shift experiment, the adaptive velocity guard increases full-sequence completion from 4/40 (endpoint scoring) to 14/40; no violations are observed with the guard. Unguarded phase-specific scoring completes 12/40 sequences with seven violating episodes.</p>
+      <p><strong>Looking beyond the action endpoint improves sequential execution.</strong> Evaluating the subsequent hold at the same prediction budget increases completion of all eight goals from 0/32 to 23/32 under parameter shift. In a separate compound-shift experiment, the adaptive velocity guard increases full-sequence completion from 4/40 with endpoint scoring to 14/40. Relative to unguarded phase-specific scoring, observed violating episodes decrease from 7/40 to 0/40.</p>
       <figure>
-        <img class="paper-figure" src="static/images/phase-scoring.png" alt="Phase-specific scoring under parameter and compound dynamics shifts, comparing stage completion, all eight stages, safe dwell and violations." loading="lazy">
+        <img class="paper-figure" src="static/images/phase-scoring.svg" alt="Phase-specific scoring under parameter and compound dynamics shifts, comparing stage completion, all eight stages, safe dwell and violations." loading="lazy">
         <figcaption class="caption"><strong>Matched-budget phase-specific control under altered physics.</strong> A separate comparison of three scoring objectives in 40 test contexts per condition, using the same observations, model bank, updates, candidate set and prediction count. The adaptive guard is evaluated separately.</figcaption>
       </figure>
       <figure>
-        <img class="paper-figure" src="static/images/reacher-hold.png" alt="Terminal goal error and maximum hold error in Reacher-hard under nominal, doubled damping, and combined mass and damping shifts." loading="lazy">
+        <img class="paper-figure" src="static/images/reacher-hold.svg" alt="Terminal goal error and maximum hold error in Reacher-hard under nominal, doubled damping, and combined mass and damping shifts." loading="lazy">
         <figcaption class="caption"><strong>Hold-scoring transfer to native Reacher-hard.</strong> In 32 paired contexts with doubled damping, joint hold scoring reduces terminal goal error from 4.99 to 3.08 mm. All rankers share a frozen nominal predictor and matched observations and prediction budgets.</figcaption>
       </figure>
-      <p>These results concern controlled simulation, replay of recorded trajectories, and evaluation of released models. They distinguish the usefulness of physical evidence from predictive accuracy; they do not establish hardware performance or a guarantee of safety.</p>
+      <p>The experiments span controlled simulation, replay of recorded robot trajectories, and evaluation of released predictive checkpoints. Across these settings, the usefulness of physical evidence depends on the mechanism governing the interaction and the decision the robot must make.</p>
     </div>
   </div>
 </section>
